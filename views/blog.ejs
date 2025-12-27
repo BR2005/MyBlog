@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include("./partials/css/bootstrap") %>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog site</title>
+</head>
+<body>
+    <%- include("./partials/components/nav") %>
+<div class="container my-5">
+    <% if (locals.user && user.role === "Admin") { %>
+        <button class="btn btn-danger my-3" onclick="window.location.href='/blog/delete/<%= blog.id %>'">Delete Blog</button>
+        <% } %>
+</div>
+ <div class="container">
+    <div class=" my-5">
+        <h1><%= blog.title %></h1>
+        <p class="text-muted">Posted on <%= blog.createdAt.toDateString() %></p>
+        <p class="text-muted">
+  Posted by <%= blog.createdby.fullname %>
+</p>
+    </div>
+    <div class="mb-4">
+        <img width="100%" src="/uploads/<%= blog.image %>" class="img-fluid" alt="Blog Cover Image">
+        </div>
+    <div class="mb-5">
+        <p><%= blog.content %></p>
+    </div>
+ </div>
+ 
+    <% if (locals.user) { %>
+    <div class="container my-5">
+        <input type="text" class="form-control" placeholder="Add a comment" id="commentInput">
+        <button class="btn btn-success my-1" onclick="postComment()"  id="postCommentButton">post Comment</button>
+    </div>
+    
+    <% } %>
+    <div class="container my-5">
+  <h4 class="mb-4">Comments (<%= comments.length %>)</h4>
+
+  <% comments.forEach(comment => { %>
+    <div class="card mb-3 shadow-sm">
+      <div class="card-body">
+        <p class="mb-2"><%= comment.content %></p>
+
+        <div class="d-flex justify-content-between text-muted small">
+          <span>👤 <strong><%= comment.createdby.fullname %></strong></span>
+          <span><em><%= comment.createdAt.toDateString() %></em></span>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+</div>
+
+   
+<%- include("./partials/js/bootstrap") %>
+<script>
+    const commentInput=document.getElementById('commentInput');
+    const blogId="<%= blog.id %>" ;
+    function postComment(){
+        const content=commentInput.value;
+        fetch('/comment/create',{
+            method:'POST',
+            headers:{
+                'Content-Type':'application/json'
+            },
+            body:JSON.stringify({blogId,content})
+        })
+        .then(e => window.location.reload())
+       
+    }
+</script>
+</body>
+</html>

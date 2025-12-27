@@ -1,0 +1,36 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <a class="navbar-brand" href="/">Ram's Blog</a>
+
+  <button class="navbar-toggler" type="button" data-toggle="collapse"
+    data-target="#navbarNavAltMarkup">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+    <div class="navbar-nav">
+      <a class="nav-item nav-link active" href="/">Home</a>
+
+      <% if (locals.user) { %>
+        <a class="nav-item nav-link" href="/blog/create">Create New Blog</a>   
+        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <%= user.fullname %>
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="/user/logout">logout</a></li>
+             <li><a class="dropdown-item" href="/user/blogs">My Blogs</a></li>
+            
+          </ul>
+      <% } else { %>
+        <a class="nav-item nav-link" href="/login">Login</a>
+      <% } %>
+    </div>
+  </div>
+</nav>
+
+<% if (locals.message) { %>
+  <div class="container alert alert-success my-4"><%= message %></div>
+<% } %>
+
+<% if (locals.error) { %>
+  <div class="container alert alert-danger my-4"><%= error %></div>
+<% } %>
